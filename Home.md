@@ -18,8 +18,10 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 * AWS 公式の深層学習用 AMI
 * `continue` を押しましょう
 
-<img alt="" src="https://raw.github.com/wiki/pottava/docker-webui/images/containers.png"
-  style="width: 500px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+　  
+
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/1-marketplace.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
          -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
          box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
@@ -29,7 +31,12 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 * 今回はポートなどを調整したいので `Manual Launch` を選択
 * US East (N. Virginia) の `Launch with EC2 Console` を押します
 
-![launch.png](https://qiita-image-store.s3.amazonaws.com/0/66457/ab6690a7-8c6e-c66e-dd16-bc6f11b99343.png)
+　  
+
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/2-marketplace.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 ## 1.3 GPU インスタンスの指定
