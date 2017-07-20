@@ -116,9 +116,9 @@ https://console.aws.amazon.com/ec2/v2/home?region=ap-northeast-1#Instances
 * ダウンロードした pem を使って SSH ログイン
 * 不慣れな方は [こちら](http://dev.classmethod.jp/cloud/aws/aws-beginner-ec2-ssh/) をご覧ください..
 * ユーザ名は `ec2-user` です
-* <ec2.public.ip.address> を 2.1 で確認した IP アドレスと置き換えてください
+* <ec2.public.ip.address> を `2.1` で確認した IP アドレスと置き換えてください
 
-```sh:例
+```sh
 $ chmod 400 keypair.pem
 $ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
 ```
@@ -167,19 +167,21 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 
 ## 3.1 Docker インストール
 
-```
+```sh
 　[ec2-user ~]$ sudo yum update -y
 　[ec2-user ~]$ sudo yum install -y docker
 　[ec2-user ~]$ sudo service docker start
 　[ec2-user ~]$ sudo usermod -a -G docker ec2-user
 　[ec2-user ~]$ exit
+
 　$ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
+
 　[ec2-user ~]$ docker version
 ```
 
 ## 3.2 nvidia-docker をインストール
 
-```
+```sh
 　[ec2-user ~]$ wget -P /tmp https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.1/nvidia-docker_1.0.1_amd64.tar.xz
 　[ec2-user ~]$ sudo tar --strip-components=1 -C /usr/bin -xvf /tmp/nvidia-docker*.tar.xz && rm /tmp/nvidia-docker*.tar.xz
 　[ec2-user ~]$ sudo -b nohup nvidia-docker-plugin > /tmp/nvidia-docker.log
@@ -192,21 +194,24 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 
 ## 4.1 課題を git clone
 
-```
+```sh
 　[ec2-user ~]$ git clone https://github.com/supinf/dl-handson.git
 　[ec2-user ~]$ cd dl-handson/kaggle/kakauandme/tensorflow-deep-nn
 ```
 
 ## 4.2 学習 / テストデータのダウンロード
 
-```
+以下、本来は Kaggle で利用規約などに同意し、ログインした状態で取得するファイルです。  
+後から復習する際は、ぜひ正規の手順でデータをダウンロードしてください。
+
+```sh
 　[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/train.csv
 　[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/test.csv
 ```
 
 ## 4.3 コンテナに課題をマウントして Jupyter を起動！
 
-```
+```sh
 　[ec2-user ~]$ nvidia-docker run -it -p 80:8888 -v $(pwd):/notebooks \
                   tensorflow/tensorflow:1.2.0-gpu-py3
 
@@ -223,6 +228,6 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 
 ## 4.4 Jupyter notebook を開き、学習開始！
 
-・`2.1` で確認した EC2 のパブリック IP アドレスをブラウザで開く  
-・`4.3` の出力ログの最終行にある `token` を使ってログイン  
-・`handson.ipynb` を開き、学習を開始します
+- `2.1` で確認した EC2 のパブリック IP アドレスをブラウザで開く  
+- `4.3` の出力ログの最終行にある `token` を使ってログイン  
+- `handson.ipynb` を開き、学習を開始します
