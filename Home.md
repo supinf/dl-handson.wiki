@@ -231,3 +231,7 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 - `2.1` で確認した EC2 のパブリック IP アドレスをブラウザで開く  
 - `4.3` の出力ログの最終行にある `token` を使ってログイン  
 - `handson.ipynb` を開き、学習を開始します
+
+## 4.5 推論結果のダウンロード
+
+`submission_softmax.csv` をダウンロードして、競技会へ Submit してみましょう！
