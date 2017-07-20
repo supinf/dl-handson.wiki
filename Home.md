@@ -50,10 +50,13 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 ## 1.4 パブリック IP などの確認
 
 * **自動割り当てパブリック IP** が `有効` であることを確認
-* EC2 に慣れている方は `スポット価格の設定` もぜひどうぞ
+* EC2 に慣れている方は `スポットインスタンスのリクエスト` もどうぞ
 * `次の手順: ストレージの追加` に進みましょう
 
-![type.png](https://qiita-image-store.s3.amazonaws.com/0/66457/b68ba320-9be0-cfd8-9767-cc07f1c0c44c.png)
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/4-ip.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 ## 1.5 公開ポートの設定
