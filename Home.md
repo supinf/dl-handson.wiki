@@ -11,14 +11,12 @@ https://console.aws.amazon.com/ec2/v2/home?region=ap-northeast-1#Instances
 * クーポンを利用する際は該当のアカウントであることを確認しましょう
 
 
-## 1.2 マーケットプレイスで AMI 指定
+## 1.2 マーケットプレイスで AMI を検索
 
 https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 
 * AWS 公式の深層学習用 AMI
 * `continue` を押しましょう
-
-　  
 
 <img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/1-marketplace.png"
   style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
@@ -28,10 +26,9 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 
 ## 1.3 EC2 コンソールの起動
 
-* 今回はポートなどを調整したいので `Manual Launch` を選択
-* US East (N. Virginia) の `Launch with EC2 Console` を押します
-
-　  
+* ポートなどを調整したいので `Manual Launch` を選択
+* AMI のバージョンが 2.3 であることを確認して
+* Asia Pacific (Tokyo) の `Launch with EC2 Console` を押します
 
 <img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/2-marketplace.png"
   style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
@@ -39,13 +36,15 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
          box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
-## 1.3 GPU インスタンスの指定
+## 1.4 GPU インスタンスの指定
 
-*  `g2.2xlarge` を選択します
-*  **GPU 起動を事前に申請できなかった方**は `c4.4xlarge` を
+*  `g2.2xlarge` を選択し
 *  `次の手順: インスタンスの詳細を設定` に進みましょう
 
-![gpu.png](https://qiita-image-store.s3.amazonaws.com/0/66457/2afd781a-64bf-a774-db39-5d5d71a98a97.png)
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/3-instancetype.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 ## 1.4 パブリック IP などの確認
