@@ -47,7 +47,7 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
          box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
-## 1.4 パブリック IP などの確認
+## 1.5 パブリック IP などの確認
 
 * **自動割り当てパブリック IP** が `有効` であることを確認
 * EC2 に慣れている方は `スポットインスタンスのリクエスト` もどうぞ
@@ -59,13 +59,16 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
          box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
-## 1.5 公開ポートの設定
+## 1.6 公開ポートの設定
 
 * `ストレージ` と `タグ` の設定はそのまま次の手順へ
 * `ルールの追加` から、**80 番**と **6006 番**ポートを追加
 * `確認と作成` を押します
 
-![sg.png](https://qiita-image-store.s3.amazonaws.com/0/66457/cede0c58-5695-4c02-1259-75f48cd04677.png)
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/5-securitygroup.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 ## 1.6 起動インスタンスの確認
