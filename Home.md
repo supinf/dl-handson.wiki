@@ -74,11 +74,14 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 ## 1.6 起動インスタンスの確認
 
 * Deep Learning AMI
-* g2.2xlarge（または c4.4xlarge）
-* 22 / 80 / 6006 番ポートの解放
+* g2.2xlarge（または p2.xlarge）
+* 22 / 80 番ポートの解放
 * `作成` を押します
 
-![confirm.png](https://qiita-image-store.s3.amazonaws.com/0/66457/c738ff33-4d95-5e88-28f7-386aec20099e.png)
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/6-confirm.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 ## 1.7 SSH 鍵のダウンロード
