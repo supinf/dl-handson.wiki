@@ -115,6 +115,8 @@ https://console.aws.amazon.com/ec2/v2/home?region=ap-northeast-1#Instances
 * Mac ならターミナル、Windows なら TeraTerm などを起動
 * ダウンロードした pem を使って SSH ログイン
 * 不慣れな方は [こちら](http://dev.classmethod.jp/cloud/aws/aws-beginner-ec2-ssh/) をご覧ください..
+* ユーザ名は `ec2-user` です
+* <ec2.public.ip.address> を 2.1 で確認した IP アドレスと置き換えてください
 
 ```sh:例
 $ chmod 400 keypair.pem
@@ -124,24 +126,22 @@ $ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
 
 ## 2.3 GPU の確認
 
-* （GPU でない方は飛ばしてください）
 * Deep Learning AMI はなんと NVIDIA ドライバもインストール済！
 * 以下のコマンドで GPU の状況を確認してみましょう
 
 ```sh
 $ nvidia-smi
 
-Thu Dec 29 11:44:57 2016       
-+------------------------------------------------------+                       
-| NVIDIA-SMI 352.99     Driver Version: 352.99         |                       
+Thu Jul 20 12:00:00 2017
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 367.57                 Driver Version: 367.57                    |
 |-------------------------------+----------------------+----------------------+
 | GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
 | Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
 |===============================+======================+======================|
 |   0  GRID K520           On   | 0000:00:03.0     Off |                  N/A |
-| N/A   32C    P8    17W / 125W |     11MiB /  4095MiB |      0%      Default |
+| N/A   31C    P8    17W / 125W |      0MiB /  4036MiB |      0%      Default |
 +-------------------------------+----------------------+----------------------+
-                                                                               
 +-----------------------------------------------------------------------------+
 | Processes:                                                       GPU Memory |
 |  GPU       PID  Type  Process name                               Usage      |
@@ -153,35 +153,19 @@ Thu Dec 29 11:44:57 2016
 
 ## 2.4 TensorFlow の動作確認
 
-TensorFlow も既にインストールされています。
+プリインストールされた TensorFlow も動作を確認してみましょう。
 
 ```sh
-# 確認用 Python スクリプトの取得
-git clone -b r0.11 --depth 1 https://github.com/tensorflow/tensorflow.git
-cd tensorflow/tensorflow/examples/tutorials/mnist/
+$ python -c 'import tensorflow as tf; print(tf.__version__)'
 
-# TensorFlow バージョン確認 (応答まで 1 分程度かかります）
-python -c 'import tensorflow as tf; print(tf.__version__)'
-
-# MNIST (softmax 版) の動作確認
-python mnist_softmax.py
-
-# MNIST (DNN 版) の動作確認
-python fully_connected_feed.py
+1.1.0
 ```
 
 
+# 3. コンテナ関連のインストール
 
 
-* search its image
-
-<img alt="" src="https://raw.github.com/wiki/pottava/docker-webui/images/containers.png"
-  style="width: 500px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
-         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
-         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
-
-
-1.  Docker をインストール
+## 3.1 Docker インストール
 
 ```
 　[ec2-user ~]$ sudo yum update -y
@@ -189,27 +173,56 @@ python fully_connected_feed.py
 　[ec2-user ~]$ sudo service docker start
 　[ec2-user ~]$ sudo usermod -a -G docker ec2-user
 　[ec2-user ~]$ exit
-　$ ssh -i your.pem ec2-user@xx.xx.xx.xx
+　$ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
 　[ec2-user ~]$ docker version
 ```
 
-2.  nvidia-docker をインストール
+## 3.2 nvidia-docker をインストール
 
-　@see https://github.com/NVIDIA/nvidia-docker#other-distributions
+```
+　[ec2-user ~]$ wget -P /tmp https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.1/nvidia-docker_1.0.1_amd64.tar.xz
+　[ec2-user ~]$ sudo tar --strip-components=1 -C /usr/bin -xvf /tmp/nvidia-docker*.tar.xz && rm /tmp/nvidia-docker*.tar.xz
+　[ec2-user ~]$ sudo -b nohup nvidia-docker-plugin > /tmp/nvidia-docker.log
+　[ec2-user ~]$ #（もう一度 Enter キーを押す）
+```
 
-3.  課題を git clone
+
+# 4. 課題のダウンロードと Jupyter の起動
+
+
+## 4.1 課題を git clone
 
 ```
 　[ec2-user ~]$ git clone https://github.com/supinf/dl-handson.git
 　[ec2-user ~]$ cd dl-handson/kaggle/kakauandme/tensorflow-deep-nn
 ```
 
-4.  コンテナに課題をマウントして Jupyter を起動！
+## 4.2 学習 / テストデータのダウンロード
+
+```
+　[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/train.csv
+　[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/test.csv
+```
+
+## 4.3 コンテナに課題をマウントして Jupyter を起動！
 
 ```
 　[ec2-user ~]$ nvidia-docker run -it -p 80:8888 -v $(pwd):/notebooks \
-                             tensorflow/tensorflow:1.2.0-gpu-py3
+                  tensorflow/tensorflow:1.2.0-gpu-py3
+
+  1.2.0-gpu-py3: Pulling from tensorflow/tensorflow
+  bd97b43c27e3: Pull complete
+  （中略）
+  [I 19:47:14.139 NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+  [C 19:47:14.140 NotebookApp]
+
+      Copy/paste this URL into your browser when you connect for the first time,
+      to login with a token:
+          http://localhost:8888/?token=909a0dc3eb59cf795990321f6c847f6846998f17bb119afd
 ```
 
-5.  ブラウザから EC2 パブリック IP アドレスにアクセスして学習開始
-6.  結果を Kaggle に submit
+## 4.4 Jupyter notebook を開き、学習開始！
+
+・`2.1` で確認した EC2 のパブリック IP アドレスをブラウザで開く  
+・`4.3` の出力ログの最終行にある `token` を使ってログイン  
+・`handson.ipynb` を開き、学習を開始します
