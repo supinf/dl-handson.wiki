@@ -62,7 +62,7 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 ## 1.6 公開ポートの設定
 
 * `ストレージ` と `タグ` の設定はそのまま次の手順へ
-* `ルールの追加` から、**80 番**と **6006 番**ポートを追加
+* `ルールの追加` から、**80 番**ポートを追加
 * `確認と作成` を押します
 
 <img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/5-securitygroup.png"
@@ -71,7 +71,7 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
          box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
-## 1.6 起動インスタンスの確認
+## 1.7 起動インスタンスの確認
 
 * Deep Learning AMI
 * g2.2xlarge（または p2.xlarge）
@@ -84,13 +84,16 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
          box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
-## 1.7 SSH 鍵のダウンロード
+## 1.8 SSH 鍵のダウンロード
 
 * `新しいキーペアの作成` を選択します
 * 適当な名前をつけて `キーペアのダウンロード` を押しましょう
-* `インスタンスの作成` を押します
+* キーペアが保存できたら `インスタンスの作成` を押します
 
-![create.png](https://qiita-image-store.s3.amazonaws.com/0/66457/fa7fdd66-be0e-7afd-4283-113096e6406e.png)
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/7-ssh.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 # 2. TensorFlow 動作確認
@@ -99,9 +102,12 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 ## 2.1 サーバのパブリック IP の確認
 
 起動したインスタンスを選択し、パプリック IP アドレスを確認します。
-https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances
+https://console.aws.amazon.com/ec2/v2/home?region=ap-northeast-1#Instances
 
-![public-ip.png](https://qiita-image-store.s3.amazonaws.com/0/66457/a611417f-a8a2-d666-72a3-43b0cf5f6d41.png)
+<img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/8-publicip.png"
+  style="width: 700px;-webkit-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         -moz-box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);
+         box-shadow: 4px 6px 10px 0px rgba(0,0,0,0.5);">
 
 
 ## 2.2 サーバへ SSH 接続
