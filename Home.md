@@ -35,7 +35,7 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 
 ## 1.4 GPU インスタンスの指定
 
-*  `g2.2xlarge` を選択し
+*  `p2.xlarge` を選択し
 *  `次の手順: インスタンスの詳細を設定` に進みましょう
 
 <img alt="" src="https://raw.github.com/wiki/supinf/dl-handson/images/3-instancetype.png"
@@ -71,7 +71,7 @@ https://aws.amazon.com/marketplace/pp/B01M0AXXQB
 ## 1.7 起動インスタンスの確認
 
 * Deep Learning AMI
-* g2.2xlarge（または p2.xlarge）
+* p2.xlarge
 * 22 / 80 番ポートの解放
 * `作成` を押します
 
@@ -150,13 +150,13 @@ Thu Jul 20 12:00:00 2017
 
 ## 2.4 GPU 最適化
 
-p2.xlarge の場合は、p2, g3 系インスタンスで可能な GPU 設定の最適化を行います。  
+p2, g3 系インスタンスで可能な GPU 設定の最適化を行います。  
 設定を永続化、自動ブースト機能を無効に、そしてクロック速度を最大周波数に設定します。
 
 ```sh
 [ec2-user ~]$ nvidia-smi -pm 1
-[ec2-user ~]$ nvidia-smi --auto-boost-default=0
-[ec2-user ~]$ nvidia-smi -ac 2505,875
+[ec2-user ~]$ sudo nvidia-smi --auto-boost-default=0
+[ec2-user ~]$ sudo nvidia-smi -ac 2505,875
 ```
 
 
