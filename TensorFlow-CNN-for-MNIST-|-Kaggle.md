@@ -1,6 +1,3 @@
-深層学習ハンズオン
----
-
 # 1. EC2 インスタンスの起動
 
 ## 1.1 マネジメントコンソールにログイン
@@ -130,7 +127,7 @@ $ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
 * 以下のコマンドで GPU の状況を確認してみましょう
 
 ```sh
-$ nvidia-smi
+[ec2-user ~]$ nvidia-smi
 
 Thu Jul 20 12:00:00 2017
 +-----------------------------------------------------------------------------+
@@ -156,7 +153,7 @@ Thu Jul 20 12:00:00 2017
 プリインストールされた TensorFlow も動作を確認してみましょう。
 
 ```sh
-$ python -c 'import tensorflow as tf; print(tf.__version__)'
+[ec2-user ~]$ python -c 'import tensorflow as tf; print(tf.__version__)'
 
 1.1.0
 ```
@@ -168,24 +165,24 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 ## 3.1 Docker インストール
 
 ```sh
-　[ec2-user ~]$ sudo yum update -y
-　[ec2-user ~]$ sudo yum install -y docker
-　[ec2-user ~]$ sudo service docker start
-　[ec2-user ~]$ sudo usermod -a -G docker ec2-user
-　[ec2-user ~]$ exit
+[ec2-user ~]$ sudo yum update -y
+[ec2-user ~]$ sudo yum install -y docker
+[ec2-user ~]$ sudo service docker start
+[ec2-user ~]$ sudo usermod -a -G docker ec2-user
+[ec2-user ~]$ exit
 
-　$ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
+$ ssh -i keypair.pem ec2-user@<ec2.public.ip.address>
 
-　[ec2-user ~]$ docker version
+[ec2-user ~]$ docker version
 ```
 
 ## 3.2 nvidia-docker をインストール
 
 ```sh
-　[ec2-user ~]$ wget -P /tmp https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.1/nvidia-docker_1.0.1_amd64.tar.xz
-　[ec2-user ~]$ sudo tar --strip-components=1 -C /usr/bin -xvf /tmp/nvidia-docker*.tar.xz && rm /tmp/nvidia-docker*.tar.xz
-　[ec2-user ~]$ sudo -b nohup nvidia-docker-plugin > /tmp/nvidia-docker.log
-　[ec2-user ~]$ #（もう一度 Enter キーを押す）
+[ec2-user ~]$ wget -P /tmp https://github.com/NVIDIA/nvidia-docker/releases/download/v1.0.1/nvidia-docker_1.0.1_amd64.tar.xz
+[ec2-user ~]$ sudo tar --strip-components=1 -C /usr/bin -xvf /tmp/nvidia-docker*.tar.xz && rm /tmp/nvidia-docker*.tar.xz
+[ec2-user ~]$ sudo -b nohup nvidia-docker-plugin > /tmp/nvidia-docker.log
+[ec2-user ~]$ #（もう一度 Enter キーを押す）
 ```
 
 
@@ -195,8 +192,8 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 ## 4.1 課題を git clone
 
 ```sh
-　[ec2-user ~]$ git clone https://github.com/supinf/dl-handson.git
-　[ec2-user ~]$ cd dl-handson/kaggle/kakauandme/tensorflow-deep-nn
+[ec2-user ~]$ git clone https://github.com/supinf/dl-handson.git
+[ec2-user ~]$ cd dl-handson/kaggle/kakauandme/tensorflow-deep-nn
 ```
 
 ## 4.2 学習 / テストデータのダウンロード
@@ -205,25 +202,25 @@ $ python -c 'import tensorflow as tf; print(tf.__version__)'
 後から復習する際は、ぜひ正規の手順でデータをダウンロードしてください。
 
 ```sh
-　[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/train.csv
-　[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/test.csv
+[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/train.csv
+[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/test.csv
 ```
 
 ## 4.3 コンテナに課題をマウントして Jupyter を起動！
 
 ```sh
-　[ec2-user ~]$ nvidia-docker run -it -p 80:8888 -v $(pwd):/notebooks \
+[ec2-user ~]$ nvidia-docker run -it -p 80:8888 -v $(pwd):/notebooks \
                   tensorflow/tensorflow:1.2.0-gpu-py3
 
-  1.2.0-gpu-py3: Pulling from tensorflow/tensorflow
-  bd97b43c27e3: Pull complete
-  （中略）
-  [I 19:47:14.139 NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
-  [C 19:47:14.140 NotebookApp]
+1.2.0-gpu-py3: Pulling from tensorflow/tensorflow
+bd97b43c27e3: Pull complete
+（中略）
+[I 19:47:14.139 NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 19:47:14.140 NotebookApp]
 
-      Copy/paste this URL into your browser when you connect for the first time,
-      to login with a token:
-          http://localhost:8888/?token=909a0dc3eb59cf795990321f6c847f6846998f17bb119afd
+    Copy/paste this URL into your browser when you connect for the first time,
+    to login with a token:
+        http://localhost:8888/?token=909a0dc3eb59cf795990321f6c847f6846998f17bb119afd
 ```
 
 ## 4.4 Jupyter notebook を開き、学習開始！
