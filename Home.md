@@ -148,7 +148,19 @@ Thu Jul 20 12:00:00 2017
 ```
 
 
-## 2.4 TensorFlow の動作確認
+## 2.4 GPU 最適化
+
+p2.xlarge の場合は、p2, g3 系インスタンスで可能な GPU 設定の最適化を行います。  
+設定を永続化、自動ブースト機能を無効に、そしてクロック速度を最大周波数に設定します。
+
+```sh
+[ec2-user ~]$ nvidia-smi -pm 1
+[ec2-user ~]$ nvidia-smi --auto-boost-default=0
+[ec2-user ~]$ nvidia-smi -ac 2505,875
+```
+
+
+## 2.5 TensorFlow の動作確認
 
 プリインストールされた TensorFlow も動作を確認してみましょう。
 
@@ -232,3 +244,53 @@ bd97b43c27e3: Pull complete
 ## 4.5 推論結果のダウンロード
 
 `submission_softmax.csv` をダウンロードして、競技会へ Submit してみましょう！
+
+
+# 5. 犬猫問題
+
+
+## 5.1 前の課題の終了と、課題の位置に移動
+
+```sh
+[ec2-user ~]$ #（ Ctrl + C で Jupyter notebook を終了） 
+[ec2-user ~]$ cd ~/dl-handson/kaggle/ornew/dogs-vs-cats-redux/
+```
+
+## 5.2 学習 / テストデータのダウンロード
+
+以下も、本来は Kaggle で利用規約などに同意し、ログインした状態で取得するファイルです。  
+後から復習する際はやはり、ぜひ正規の手順でデータをダウンロードしてください。
+
+```sh
+[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/train.zip
+[ec2-user ~]$ wget https://s3-ap-northeast-1.amazonaws.com/jawsug-ai/test.zip
+[ec2-user ~]$ unzip -q train.zip
+[ec2-user ~]$ unzip -q test.zip
+```
+
+## 5.3 コンテナに課題をマウントして Jupyter を起動！
+
+```sh
+[ec2-user ~]$ pushd prod
+[ec2-user ~]$ docker build -t keras:2.0 .
+[ec2-user ~]$ popd
+[ec2-user ~]$ nvidia-docker run -it -p 80:8888 -v $(pwd):/notebooks keras:2.0
+
+[I 08:33:53.358 NotebookApp] Writing notebook server cookie secret to /root/.local/share/jupyter/runtime/notebook_cookie_secret
+[W 08:33:53.379 NotebookApp] WARNING: The notebook server is listening on all IP addresses and not using encryption. This is not recommended.
+[I 08:33:53.389 NotebookApp] Serving notebooks from local directory: /notebooks
+[I 08:33:53.389 NotebookApp] 0 active kernels
+[I 08:33:53.389 NotebookApp] The Jupyter Notebook is running at: http://[all ip addresses on your system]:8888/?token=b962fed38097dcd24f7a7114a77520f49335bdcdc8eead55
+[I 08:33:53.389 NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 08:33:53.389 NotebookApp]
+
+    Copy/paste this URL into your browser when you connect for the first time,
+    to login with a token:
+        http://localhost:8888/?token=b962fed38097dcd24f7a7114a77520f49335bdcdc8eead55
+```
+
+## 5.4 Jupyter notebook を開き、学習開始！
+
+- `2.1` で確認した EC2 のパブリック IP アドレスをブラウザで開く  
+- `5.3` の出力ログの最終行にある `token` を使ってログイン  
+- `handson.ipynb` を開き、学習を開始します
