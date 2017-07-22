@@ -154,7 +154,7 @@ p2, g3 系インスタンスで可能な GPU 設定の最適化を行います�
 設定を永続化、自動ブースト機能を無効に、そしてクロック速度を最大周波数に設定します。
 
 ```sh
-[ec2-user ~]$ nvidia-smi -pm 1
+[ec2-user ~]$ sudo nvidia-smi -pm 1
 [ec2-user ~]$ sudo nvidia-smi --auto-boost-default=0
 [ec2-user ~]$ sudo nvidia-smi -ac 2505,875
 ```
